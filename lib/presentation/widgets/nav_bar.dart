@@ -18,12 +18,15 @@ class NavBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            'Bashir | Mobile Dev',
-            style: GoogleFonts.inter(
-              fontWeight: FontWeight.bold,
-              fontSize: 20,
-              color: AppColors.primaryText,
+          Flexible(
+            child: Text(
+              'Bashir | Mobile Dev',
+              style: GoogleFonts.inter(
+                fontWeight: FontWeight.bold,
+                fontSize: 20,
+                color: AppColors.primaryText,
+              ),
+              overflow: TextOverflow.ellipsis,
             ),
           ),
           if (!isMobile)

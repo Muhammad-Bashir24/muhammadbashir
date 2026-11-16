@@ -3,10 +3,46 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:muhammadbashir_dev/core/theme/app_theme.dart';
 import 'package:muhammadbashir_dev/data/portfolio_data/portfolio_config.dart';
 import 'package:muhammadbashir_dev/presentation/pages/case_study_page.dart';
+import 'package:muhammadbashir_dev/presentation/pages/home_page.dart';
 import 'package:muhammadbashir_dev/presentation/pages/reliable_checkout_case_study_page.dart';
 import 'package:muhammadbashir_dev/presentation/sections/projects_section.dart';
 
 void main() {
+  testWidgets('HomePage renders on mobile screen size',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(375, 812);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() => tester.view.resetPhysicalSize());
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: const HomePage(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text(PortfolioConfig.name), findsWidgets);
+    expect(find.text('Featured Projects'), findsOneWidget);
+  });
+
+  testWidgets('HomePage renders on small mobile screen size (320px)',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() => tester.view.resetPhysicalSize());
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: const HomePage(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text(PortfolioConfig.name), findsWidgets);
+    expect(find.text('Featured Projects'), findsOneWidget);
+  });
   test('PortfolioConfig contains Reliable Mobile Checkout case study', () {
     final checkoutProject = PortfolioConfig.projects.firstWhere(
       (p) => p.id == 'cdcare-reliable-checkout',

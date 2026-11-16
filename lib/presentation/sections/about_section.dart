@@ -31,74 +31,91 @@ class AboutSection extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 48),
-          Flex(
-            direction: isMobile ? Axis.vertical : Axis.horizontal,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                flex: isMobile ? 0 : 3,
-                child: Text(
-                  PortfolioConfig.aboutMe,
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    height: 1.8,
-                    color: AppColors.secondaryText,
-                  ),
-                ),
-              ),
-              if (!isMobile) const SizedBox(width: 64),
-              Expanded(
-                flex: isMobile ? 0 : 2,
-                child: Container(
-                  margin: EdgeInsets.only(top: isMobile ? 48 : 0),
-                  padding: const EdgeInsets.all(32),
-                  decoration: BoxDecoration(
-                    color: AppColors.cardBackground,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.borderLight),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.05),
-                        blurRadius: 20,
-                        offset: const Offset(0, 10),
+          isMobile
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      PortfolioConfig.aboutMe,
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        height: 1.8,
+                        color: AppColors.secondaryText,
                       ),
-                    ],
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'What I Focus On',
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
+                    ),
+                    const SizedBox(height: 32),
+                    _buildFocusCard(context),
+                  ],
+                )
+              : Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      flex: 3,
+                      child: Text(
+                        PortfolioConfig.aboutMe,
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          height: 1.8,
+                          color: AppColors.secondaryText,
                         ),
                       ),
-                      const SizedBox(height: 24),
-                      _focusItem(
-                        context,
-                        'Clean Architecture',
-                        Icons.architecture,
-                      ),
-                      _focusItem(
-                        context,
-                        'Scalable Applications',
-                        Icons.auto_graph,
-                      ),
-                      _focusItem(
-                        context,
-                        'Great User Experience',
-                        Icons.touch_app,
-                      ),
-                      _focusItem(context, 'Performance', Icons.speed),
-                      _focusItem(
-                        context,
-                        'Production Reliability',
-                        Icons.security,
-                      ),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(width: 64),
+                    Expanded(
+                      flex: 2,
+                      child: _buildFocusCard(context),
+                    ),
+                  ],
                 ),
-              ),
-            ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFocusCard(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(28),
+      decoration: BoxDecoration(
+        color: AppColors.cardBackground,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.borderLight),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 20,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'What I Focus On',
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 24),
+          _focusItem(
+            context,
+            'Clean Architecture',
+            Icons.architecture,
+          ),
+          _focusItem(
+            context,
+            'Scalable Applications',
+            Icons.auto_graph,
+          ),
+          _focusItem(
+            context,
+            'Great User Experience',
+            Icons.touch_app,
+          ),
+          _focusItem(context, 'Performance', Icons.speed),
+          _focusItem(
+            context,
+            'Production Reliability',
+            Icons.security,
           ),
         ],
       ),
@@ -119,11 +136,13 @@ class AboutSection extends StatelessWidget {
             child: Icon(icon, color: AppColors.accentGreen, size: 20),
           ),
           const SizedBox(width: 16),
-          Text(
-            title,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+          Expanded(
+            child: Text(
+              title,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+            ),
           ),
         ],
       ),

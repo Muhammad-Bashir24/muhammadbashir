@@ -63,66 +63,94 @@ class EngineeringPhilosophySection extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 48),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final crossAxisCount = isMobile
-                  ? 1
-                  : (ResponsiveLayout.isTablet(context) ? 2 : 3);
-              return GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: crossAxisCount,
-                  crossAxisSpacing: 32,
-                  mainAxisSpacing: 32,
-                  childAspectRatio: isMobile ? 2.0 : 1.5,
-                ),
-                itemCount: steps.length,
-                itemBuilder: (context, index) {
-                  final step = steps[index];
-                  return Container(
-                    padding: const EdgeInsets.all(24),
-                    decoration: BoxDecoration(
-                      color: AppColors.cardBackground,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.borderLight),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          step['number']!,
-                          style: Theme.of(context).textTheme.displaySmall
-                              ?.copyWith(
-                                color: AppColors.accentGreen.withValues(
-                                  alpha: 0.5,
-                                ),
-                                fontWeight: FontWeight.w900,
-                              ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          step['title']!,
-                          style: Theme.of(context).textTheme.titleLarge
-                              ?.copyWith(fontWeight: FontWeight.bold),
-                        ),
-                        const SizedBox(height: 8),
-                        Expanded(
-                          child: Text(
-                            step['desc']!,
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(color: AppColors.secondaryText),
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              );
-            },
-          ),
+          if (isMobile)
+            Column(
+              children: steps.map((step) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 20),
+                  child: _buildStepCard(context, step, isMobile: true),
+                );
+              }).toList(),
+            )
+          else
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final crossAxisCount =
+                    ResponsiveLayout.isTablet(context) ? 2 : 3;
+                return GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: crossAxisCount,
+                    crossAxisSpacing: 32,
+                    mainAxisSpacing: 32,
+                    childAspectRatio: 1.5,
+                  ),
+                  itemCount: steps.length,
+                  itemBuilder: (context, index) {
+                    final step = steps[index];
+                    return _buildStepCard(context, step, isMobile: false);
+                  },
+                );
+              },
+            ),
         ],
       ),
+    );
+  }
+
+  Widget _buildStepCard(
+    BuildContext context,
+    Map<String, String> step, {
+    required bool isMobile,
+  }) {
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: isMobile ? MainAxisSize.min : MainAxisSize.max,
+      children: [
+        Text(
+          step['number']!,
+          style: Theme.of(context).textTheme.displaySmall?.copyWith(
+            color: AppColors.accentGreen.withValues(alpha: 0.5),
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          step['title']!,
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 8),
+        if (isMobile)
+          Text(
+            step['desc']!,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: AppColors.secondaryText,
+            ),
+          )
+        else
+          Expanded(
+            child: Text(
+              step['desc']!,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: AppColors.secondaryText,
+              ),
+            ),
+          ),
+      ],
+    );
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: AppColors.cardBackground,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.borderLight),
+      ),
+      child: content,
     );
   }
 }

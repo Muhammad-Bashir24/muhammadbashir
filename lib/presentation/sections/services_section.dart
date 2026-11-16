@@ -39,8 +39,9 @@ class ServicesSection extends StatelessWidget {
             runSpacing: 16,
             children: PortfolioConfig.services.map((service) {
               return Container(
+                width: isMobile ? double.infinity : null,
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 24,
+                  horizontal: 20,
                   vertical: 16,
                 ),
                 decoration: BoxDecoration(
@@ -56,7 +57,7 @@ class ServicesSection extends StatelessWidget {
                   ],
                 ),
                 child: Row(
-                  mainAxisSize: MainAxisSize.min,
+                  mainAxisSize: isMobile ? MainAxisSize.max : MainAxisSize.min,
                   children: [
                     const Icon(
                       Icons.check_circle_outline,
@@ -64,10 +65,12 @@ class ServicesSection extends StatelessWidget {
                       size: 20,
                     ),
                     const SizedBox(width: 12),
-                    Text(
-                      service,
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontWeight: FontWeight.w500,
+                    Flexible(
+                      child: Text(
+                        service,
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
                   ],

@@ -91,125 +91,138 @@ class _ContactSectionState extends State<ContactSection> {
         horizontal: isMobile ? 24 : 64,
         vertical: 80,
       ),
-      child: Flex(
-        direction: isMobile ? Axis.vertical : Axis.horizontal,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            flex: isMobile ? 0 : 1,
-            child: Column(
+      child: isMobile
+          ? Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Let\'s Build Something Great',
-                  style: Theme.of(context).textTheme.displayMedium,
+                _buildInfoColumn(context),
+                const SizedBox(height: 36),
+                _buildFormCard(),
+              ],
+            )
+          : Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: _buildInfoColumn(context),
                 ),
-                const SizedBox(height: 16),
-                Container(
-                  width: 60,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: AppColors.accentGreen,
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-                const SizedBox(height: 32),
-                Text(
-                  'I am always open to discussing mobile products, engineering opportunities, or collaborations with founders and engineering teams.',
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: AppColors.secondaryText,
-                    height: 1.6,
-                  ),
-                ),
-                const SizedBox(height: 48),
-                _contactInfo(
-                  context,
-                  Icons.email,
-                  PortfolioConfig.socialLinks['Email']!,
-                ),
-                const SizedBox(height: 16),
-                _contactInfo(
-                  context,
-                  Icons.link,
-                  PortfolioConfig.socialLinks['LinkedIn']!,
+                const SizedBox(width: 64),
+                Expanded(
+                  child: _buildFormCard(),
                 ),
               ],
             ),
+    );
+  }
+
+  Widget _buildInfoColumn(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Let\'s Build Something Great',
+          style: Theme.of(context).textTheme.displayMedium,
+        ),
+        const SizedBox(height: 16),
+        Container(
+          width: 60,
+          height: 4,
+          decoration: BoxDecoration(
+            color: AppColors.accentGreen,
+            borderRadius: BorderRadius.circular(2),
           ),
-          if (!isMobile) const SizedBox(width: 64),
-          Expanded(
-            flex: isMobile ? 0 : 1,
-            child: Container(
-              margin: EdgeInsets.only(top: isMobile ? 48 : 0),
-              padding: const EdgeInsets.all(32),
-              decoration: BoxDecoration(
-                color: AppColors.cardBackground,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.borderLight),
-              ),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    TextFormField(
-                      controller: _nameController,
-                      decoration: _inputDecoration('Name'),
-                      validator: (value) => value == null || value.isEmpty
-                          ? 'Please enter your name'
-                          : null,
-                    ),
-                    const SizedBox(height: 16),
-                    TextFormField(
-                      controller: _emailController,
-                      decoration: _inputDecoration('Email'),
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Please enter your email';
-                        }
-                        if (!value.contains('@')) {
-                          return 'Please enter a valid email';
-                        }
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: 16),
-                    TextFormField(
-                      controller: _subjectController,
-                      decoration: _inputDecoration('Subject'),
-                      validator: (value) => value == null || value.isEmpty
-                          ? 'Please enter a subject'
-                          : null,
-                    ),
-                    const SizedBox(height: 16),
-                    TextFormField(
-                      controller: _messageController,
-                      maxLines: 5,
-                      decoration: _inputDecoration('Message'),
-                      validator: (value) => value == null || value.isEmpty
-                          ? 'Please enter your message'
-                          : null,
-                    ),
-                    const SizedBox(height: 24),
-                    ElevatedButton(
-                      onPressed: _isSubmitting ? null : _submitForm,
-                      child: _isSubmitting
-                          ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(
-                                color: Colors.white,
-                                strokeWidth: 2,
-                              ),
-                            )
-                          : const Text('Send Message'),
-                    ),
-                  ],
-                ),
-              ),
+        ),
+        const SizedBox(height: 32),
+        Text(
+          'I am always open to discussing mobile products, engineering opportunities, or collaborations with founders and engineering teams.',
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+            color: AppColors.secondaryText,
+            height: 1.6,
+          ),
+        ),
+        const SizedBox(height: 48),
+        _contactInfo(
+          context,
+          Icons.email,
+          PortfolioConfig.socialLinks['Email']!,
+        ),
+        const SizedBox(height: 16),
+        _contactInfo(
+          context,
+          Icons.link,
+          PortfolioConfig.socialLinks['LinkedIn']!,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildFormCard() {
+    return Container(
+      padding: const EdgeInsets.all(28),
+      decoration: BoxDecoration(
+        color: AppColors.cardBackground,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.borderLight),
+      ),
+      child: Form(
+        key: _formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextFormField(
+              controller: _nameController,
+              decoration: _inputDecoration('Name'),
+              validator: (value) => value == null || value.isEmpty
+                  ? 'Please enter your name'
+                  : null,
             ),
-          ),
-        ],
+            const SizedBox(height: 16),
+            TextFormField(
+              controller: _emailController,
+              decoration: _inputDecoration('Email'),
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return 'Please enter your email';
+                }
+                if (!value.contains('@')) {
+                  return 'Please enter a valid email';
+                }
+                return null;
+              },
+            ),
+            const SizedBox(height: 16),
+            TextFormField(
+              controller: _subjectController,
+              decoration: _inputDecoration('Subject'),
+              validator: (value) => value == null || value.isEmpty
+                  ? 'Please enter a subject'
+                  : null,
+            ),
+            const SizedBox(height: 16),
+            TextFormField(
+              controller: _messageController,
+              maxLines: 5,
+              decoration: _inputDecoration('Message'),
+              validator: (value) => value == null || value.isEmpty
+                  ? 'Please enter your message'
+                  : null,
+            ),
+            const SizedBox(height: 24),
+            ElevatedButton(
+              onPressed: _isSubmitting ? null : _submitForm,
+              child: _isSubmitting
+                  ? const SizedBox(
+                      height: 20,
+                      width: 20,
+                      child: CircularProgressIndicator(
+                        color: Colors.white,
+                        strokeWidth: 2,
+                      ),
+                    )
+                  : const Text('Send Message'),
+            ),
+          ],
+        ),
       ),
     );
   }
