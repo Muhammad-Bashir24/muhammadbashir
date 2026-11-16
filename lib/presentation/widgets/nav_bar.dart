@@ -30,21 +30,25 @@ class NavBar extends StatelessWidget {
             ),
           ),
           if (!isMobile)
-            Row(
-              children: [
-                _navItem('Home'),
-                _navItem('About'),
-                _navItem('Skills'),
-                _navItem('Experience'),
-                _navItem('Projects'),
-                _navItem('Services'),
-                _navItem('Contact'),
-                const SizedBox(width: 16),
-                ElevatedButton(
-                  onPressed: () => onNavTap('Contact'),
-                  child: const Text('Let\'s Work Together'),
-                ),
-              ],
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  _navItem('Home'),
+                  _navItem('About'),
+                  _navItem('Skills'),
+                  _navItem('Experience'),
+                  _navItem('Projects'),
+                  _navItem('Audits'),
+                  _navItem('Services'),
+                  _navItem('Contact'),
+                  const SizedBox(width: 16),
+                  ElevatedButton(
+                    onPressed: () => onNavTap('Contact'),
+                    child: const Text('Let\'s Work Together'),
+                  ),
+                ],
+              ),
             )
           else
             IconButton(
@@ -92,6 +96,7 @@ class NavBar extends StatelessWidget {
                 _mobileNavItem(context, 'Skills'),
                 _mobileNavItem(context, 'Experience'),
                 _mobileNavItem(context, 'Projects'),
+                _mobileNavItem(context, 'Audits'),
                 _mobileNavItem(context, 'Services'),
                 _mobileNavItem(context, 'GitHub'),
                 _mobileNavItem(context, 'Contact'),

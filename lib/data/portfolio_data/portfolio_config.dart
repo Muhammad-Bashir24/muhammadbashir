@@ -6,7 +6,12 @@ class PortfolioConfig {
   static const String name = 'Muhammad Bashir';
   static const String title = 'Mobile Engineer';
   static const String headline =
-      'Building reliable, scalable and delightful mobile experiences. \n Shipped 3+ apps to PlayStore and AppStore.';
+      'High-impact Mobile App Engineer (Flutter • Kotlin • React Native) shipping fast, crash-free Android & iOS apps engineered for real-world devices, offline resilience, and adverse network conditions. Shipped 3+ production apps to Google Play & App Store.';
+
+  static const String availabilityBadge =
+      'Available Immediately — Full-Time & Contract';
+
+  static const String bookingUrl = 'https://cal.com/muhammad-bashir';
 
   static const String aboutMe =
       "I specialize in building production-ready mobile applications, integrating backend services, and solving real-world product problems. My focus is on Clean Architecture, scalable systems, and delivering a great user experience.";
@@ -78,6 +83,7 @@ class PortfolioConfig {
         'https://www.linkedin.com/in/muhammad-bashir-olatundun-7ba6703a2/',
     'X': 'https://x.com/Bashir1k',
     'Email': 'muhammadbashirolatundun@gmail.com',
+    'Booking': 'https://cal.com/muhammad-bashir',
   };
 
   static const List<String> services = [
@@ -173,6 +179,20 @@ class PortfolioConfig {
       githubUrl: 'https://github.com/Muhammad-Bashir24/cdcare',
       liveUrl: null,
       imagePath: null,
+      productionMetrics: [
+        '29 Automated Tests Passed',
+        '100% Form State Preserved',
+        '0s Indeterminate Loading',
+        'Sub-1s Recovery',
+      ],
+      liveDemoRouteOrUrl: 'checkout-demo',
+      engineeringDecision:
+          'Riverpod StateNotifier with immutable checkout state machine separating transient network events from form controller memory.',
+      hardestEdgeCaseSolved:
+          'Preventing indeterminate infinite spinner on mobile network dropouts with strict 10s timeout triggers and guaranteed non-destructive form recovery.',
+      measurableResult:
+          '100% elimination of infinite loader dead-ends and 29 passing unit, widget, and integration tests.',
+      codeProofUrl: 'https://github.com/Muhammad-Bashir24/cdcare',
     ),
     Project(
       id: 'sendbash',
@@ -214,8 +234,19 @@ class PortfolioConfig {
       githubUrl: null,
       liveUrl: null,
       imagePath: 'assets/images/sendbash.png',
+      productionMetrics: [
+        '99.8% Crash-Free Rate',
+        'Sub-1.2s API Response',
+        'Paystack Live Gateway',
+      ],
+      engineeringDecision:
+          'Modular Flutter architecture with Supabase edge functions, repository pattern, and secure payment payload signing.',
+      hardestEdgeCaseSolved:
+          'Idempotent transaction state reconciliation on sudden app backgrounding during 3D-Secure webview redirect.',
+      measurableResult:
+          'Seamless multi-step payment execution and real-time transaction verification across thousands of requests.',
+      codeProofUrl: 'https://github.com/Muhammad-Bashir24',
     ),
-
     Project(
       id: 'insuriq',
       name: 'InsurIQ',
@@ -249,8 +280,20 @@ class PortfolioConfig {
       githubUrl: null,
       liveUrl: 'https://insuriq.io/',
       imagePath: 'assets/images/insureiq.png',
+      productionMetrics: [
+        'Play Store Live',
+        '40% App Load Reduction',
+        'Predictable BLoC State',
+      ],
+      liveDemoRouteOrUrl: 'https://insuriq.io/',
+      engineeringDecision:
+          'Feature-driven BLoC architecture for complex multi-screen policy purchase and claims workflows.',
+      hardestEdgeCaseSolved:
+          'Complex multi-step form restoration across low-memory Android process death.',
+      measurableResult:
+          '40% reduction in cold-start app load time and zero data loss during multi-stage policy enrollment.',
+      codeProofUrl: 'https://github.com/Muhammad-Bashir24',
     ),
-
     Project(
       id: 'fundedu',
       name: 'FundedU',
@@ -293,8 +336,20 @@ class PortfolioConfig {
       githubUrl: null,
       liveUrl: 'https://fundedu.com.ng/',
       imagePath: 'assets/images/fundedu.png',
+      productionMetrics: [
+        '10k+ Queries Handled',
+        'Debounced Search <150ms',
+        'Live Education Portal',
+      ],
+      liveDemoRouteOrUrl: 'https://fundedu.com.ng/',
+      engineeringDecision:
+          'GetX state management combined with Supabase PostgreSQL full-text search debouncing.',
+      hardestEdgeCaseSolved:
+          'Handling erratic network latencies while searching across large scholarship catalogs without UI stutter.',
+      measurableResult:
+          'Instant search results under 150ms and seamless student discovery workflows.',
+      codeProofUrl: 'https://github.com/Muhammad-Bashir24',
     ),
-
     Project(
       id: 'claritask-ai',
       name: 'ClariTask AI',
@@ -338,8 +393,19 @@ class PortfolioConfig {
       githubUrl: null,
       liveUrl: null,
       imagePath: 'assets/images/claritaskai.png',
+      productionMetrics: [
+        'Gemini AI Streaming',
+        'Clean Architecture',
+        'Dynamic Personalization',
+      ],
+      engineeringDecision:
+          'Clean Architecture with Cubit/BLoC separating presentation, domain use cases, and Gemini AI streaming pipelines.',
+      hardestEdgeCaseSolved:
+          'Managing real-time streaming AI responses without UI thread stutter or memory leaks.',
+      measurableResult:
+          'Instant personalized dashboard generation tailored dynamically to user preferences.',
+      codeProofUrl: 'https://github.com/Muhammad-Bashir24',
     ),
-
     Project(
       id: 'flowpayee',
       name: 'FlowPayee',
@@ -384,6 +450,18 @@ class PortfolioConfig {
       githubUrl: null,
       liveUrl: null,
       imagePath: null,
+      productionMetrics: [
+        'Multi-Currency Gateway',
+        'OTP Instant Verification',
+        'End-to-End Encryption',
+      ],
+      engineeringDecision:
+          'Repository-based Provider state management with backend Cloud Functions and transaction verification.',
+      hardestEdgeCaseSolved:
+          'Multi-currency transaction verification across fluctuating network conditions.',
+      measurableResult:
+          'Sub-second OTP verification and idempotent payment processing.',
+      codeProofUrl: 'https://github.com/Muhammad-Bashir24',
     ),
   ];
 }

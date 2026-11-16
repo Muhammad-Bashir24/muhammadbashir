@@ -7,8 +7,10 @@ import '../sections/skills_section.dart';
 import '../sections/experience_section.dart';
 import '../sections/projects_section.dart';
 import '../sections/engineering_philosophy_section.dart';
+import '../sections/teardowns_section.dart';
 import '../sections/services_section.dart';
 import '../sections/github_section.dart';
+import '../sections/onboarding_blueprint_section.dart';
 import '../sections/contact_section.dart';
 import '../../core/theme/app_colors.dart';
 
@@ -26,8 +28,10 @@ class _HomePageState extends State<HomePage> {
     'Skills': GlobalKey(),
     'Experience': GlobalKey(),
     'Projects': GlobalKey(),
+    'Audits': GlobalKey(),
     'Services': GlobalKey(),
     'GitHub': GlobalKey(),
+    'Onboarding': GlobalKey(),
     'Contact': GlobalKey(),
   };
 
@@ -69,10 +73,19 @@ class _HomePageState extends State<HomePage> {
                   ),
                   const EngineeringPhilosophySection(),
                   Container(
+                    key: _keys['Audits'],
+                    child: const TeardownsSection(),
+                  ),
+                  Container(
                     key: _keys['Services'],
                     child: const ServicesSection(),
                   ),
                   Container(key: _keys['GitHub'], child: const GithubSection()),
+                  Container(
+                    key: _keys['Onboarding'],
+                    child:
+                        OnboardingBlueprintSection(onNavTap: _scrollToSection),
+                  ),
                   Container(
                     key: _keys['Contact'],
                     child: const ContactSection(),

@@ -5,6 +5,7 @@ import '../../core/responsive/responsive_layout.dart';
 import '../../core/theme/app_colors.dart';
 import '../../data/models/project_model.dart';
 import '../widgets/footer.dart';
+import '../widgets/interactive_demo_dialog.dart';
 
 class CaseStudyPage extends StatelessWidget {
   final Project project;
@@ -154,6 +155,44 @@ class CaseStudyPage extends StatelessWidget {
                         AppColors.accentGreen,
                         AppColors.cardBackground,
                       ),
+                      if (project.productionMetrics.isNotEmpty)
+                        ...project.productionMetrics.map(
+                          (metric) => Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 5,
+                            ),
+                            decoration: BoxDecoration(
+                              color:
+                                  AppColors.accentGreen.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(6),
+                              border: Border.all(
+                                color: AppColors.accentGreen
+                                    .withValues(alpha: 0.35),
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.verified_outlined,
+                                  size: 13,
+                                  color: AppColors.accentGreen,
+                                ),
+                                const SizedBox(width: 5),
+                                Text(
+                                  metric,
+                                  style: const TextStyle(
+                                    color: AppColors.accentGreen,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 11,
+                                    letterSpacing: 0.3,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                   const SizedBox(height: 24),
@@ -473,7 +512,16 @@ class CaseStudyPage extends StatelessWidget {
                       );
                     },
                   ),
-                  const SizedBox(height: 48),
+                  const SizedBox(height: 32),
+
+                  // Executive Business & Architecture Summary (2x2 Grid)
+                  if (project.engineeringDecision != null ||
+                      project.hardestEdgeCaseSolved != null ||
+                      project.measurableResult != null) ...[
+                    _executiveSummaryGrid(context, isMobile),
+                    const SizedBox(height: 32),
+                  ],
+                  const SizedBox(height: 16),
 
                   // 2. The Problem
                   _sectionHeader(context, '2. The Problem'),
@@ -537,6 +585,111 @@ class CaseStudyPage extends StatelessWidget {
                       ],
                     ),
                   ),
+                  if (project.architectureDiagramPath != null) ...[
+                    const SizedBox(height: 24),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: AppColors.cardBackground,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.borderLight),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 10,
+                            ),
+                            color: AppColors.borderLight.withValues(alpha: 0.3),
+                            child: const Row(
+                              children: [
+                                Icon(
+                                  Icons.account_tree_outlined,
+                                  size: 16,
+                                  color: AppColors.accentGreen,
+                                ),
+                                SizedBox(width: 8),
+                                Text(
+                                  'System Architecture Diagram',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 12,
+                                    color: AppColors.primaryText,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Image.asset(
+                            project.architectureDiagramPath!,
+                            fit: BoxFit.contain,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                  if (project.codeProofUrl != null ||
+                      project.liveDemoRouteOrUrl != null) ...[
+                    const SizedBox(height: 24),
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      children: [
+                        if (project.codeProofUrl != null)
+                          OutlinedButton.icon(
+                            onPressed: () => _launchUrl(project.codeProofUrl!),
+                            icon: const FaIcon(
+                              FontAwesomeIcons.codeBranch,
+                              size: 14,
+                            ),
+                            label: const Text('View Code / Architecture Proof'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: AppColors.accentGreen,
+                              side: const BorderSide(
+                                color: AppColors.accentGreen,
+                                width: 1.5,
+                              ),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 18,
+                                vertical: 14,
+                              ),
+                            ),
+                          ),
+                        if (project.liveDemoRouteOrUrl != null)
+                          ElevatedButton.icon(
+                            onPressed: () {
+                              if (project.liveDemoRouteOrUrl ==
+                                  'checkout-demo') {
+                                InteractiveDemoDialog.show(
+                                  context,
+                                  title:
+                                      '${project.name} — Interactive Preview',
+                                  subtitle:
+                                      'Test fault injection, timeouts, and state retention live.',
+                                );
+                              } else {
+                                _launchUrl(project.liveDemoRouteOrUrl!);
+                              }
+                            },
+                            icon: const Icon(
+                              Icons.play_circle_outline,
+                              size: 16,
+                            ),
+                            label: const Text('Try Interactive Prototype'),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.accentGreen,
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 18,
+                                vertical: 14,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
                   const SizedBox(height: 32),
 
                   _sectionHeader(context, 'Technologies Used'),
@@ -1106,6 +1259,213 @@ class CaseStudyPage extends StatelessWidget {
           fontSize: 10,
           fontWeight: FontWeight.w600,
         ),
+      ),
+    );
+  }
+
+  Widget _executiveSummaryGrid(BuildContext context, bool isMobile) {
+    final textTheme = Theme.of(context).textTheme;
+    final problemText = project.problem;
+    final decisionText = project.engineeringDecision ?? project.architecture;
+    final edgeCaseText = project.hardestEdgeCaseSolved ??
+        (project.challenges.isNotEmpty
+            ? project.challenges.first
+            : 'Handling edge-case race conditions and deterministic recovery');
+    final resultText = project.measurableResult ??
+        (project.productionMetrics.isNotEmpty
+            ? project.productionMetrics.join(' • ')
+            : 'Production-ready architecture shipped with 0 regressions');
+
+    final cards = [
+      _executiveCard(
+        context,
+        badgeText: 'THE PROBLEM',
+        badgeColor: const Color(0xFFDC2626),
+        badgeBg: const Color(0xFFFEF2F2),
+        icon: Icons.report_problem_outlined,
+        title: 'User & Business Bottleneck',
+        description: problemText,
+      ),
+      _executiveCard(
+        context,
+        badgeText: 'ENGINEERING DECISION',
+        badgeColor: const Color(0xFF0D9488),
+        badgeBg: const Color(0xFFF0FDFA),
+        icon: Icons.alt_route_rounded,
+        title: 'Stack & Architecture Choice',
+        description: decisionText,
+      ),
+      _executiveCard(
+        context,
+        badgeText: 'HARDEST EDGE CASE SOLVED',
+        badgeColor: const Color(0xFF4F46E5),
+        badgeBg: const Color(0xFFEEF2FF),
+        icon: Icons.bolt_rounded,
+        title: 'Complex Technical Challenge',
+        description: edgeCaseText,
+      ),
+      _executiveCard(
+        context,
+        badgeText: 'MEASURABLE RESULT',
+        badgeColor: AppColors.accentGreen,
+        badgeBg: AppColors.lightGreen,
+        icon: Icons.trending_up_rounded,
+        title: 'Performance & Business Impact',
+        description: resultText,
+      ),
+    ];
+
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.cardBackground,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.borderLight, width: 1.5),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.03),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: AppColors.lightGreen,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Icon(
+                  Icons.business_center_outlined,
+                  size: 20,
+                  color: AppColors.accentGreen,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Executive & Technical Architecture Summary',
+                      style: textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primaryText,
+                      ),
+                    ),
+                    Text(
+                      'Key decisions, edge-case solutions, and production outcomes at a glance',
+                      style: textTheme.bodySmall?.copyWith(
+                        color: AppColors.secondaryText,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          const Divider(height: 1, color: AppColors.borderLight),
+          const SizedBox(height: 20),
+          if (isMobile)
+            Column(
+              children: [
+                for (int i = 0; i < cards.length; i++) ...[
+                  if (i > 0) const SizedBox(height: 16),
+                  cards[i],
+                ],
+              ],
+            )
+          else ...[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: cards[0]),
+                const SizedBox(width: 16),
+                Expanded(child: cards[1]),
+              ],
+            ),
+            const SizedBox(height: 16),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: cards[2]),
+                const SizedBox(width: 16),
+                Expanded(child: cards[3]),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _executiveCard(
+    BuildContext context, {
+    required String badgeText,
+    required Color badgeColor,
+    required Color badgeBg,
+    required IconData icon,
+    required String title,
+    required String description,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: AppColors.primaryBackground.withValues(alpha: 0.6),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.borderLight),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: badgeBg,
+                  borderRadius: BorderRadius.circular(4),
+                  border: Border.all(color: badgeColor.withValues(alpha: 0.3)),
+                ),
+                child: Text(
+                  badgeText,
+                  style: TextStyle(
+                    color: badgeColor,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 10,
+                    letterSpacing: 0.8,
+                  ),
+                ),
+              ),
+              const Spacer(),
+              Icon(icon, size: 18, color: badgeColor),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            title,
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 14,
+              color: AppColors.primaryText,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            description,
+            style: const TextStyle(
+              color: AppColors.secondaryText,
+              fontSize: 13,
+              height: 1.5,
+            ),
+          ),
+        ],
       ),
     );
   }

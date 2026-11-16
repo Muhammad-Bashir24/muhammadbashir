@@ -1,13 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../core/responsive/responsive_layout.dart';
 import '../../core/theme/app_colors.dart';
 import '../../data/models/project_model.dart';
 import '../../data/portfolio_data/portfolio_config.dart';
 import '../pages/case_study_page.dart';
 import '../pages/reliable_checkout_case_study_page.dart';
+import '../widgets/interactive_demo_dialog.dart';
 
 class ProjectsSection extends StatelessWidget {
   const ProjectsSection({super.key});
+
+  Future<void> _launchUrl(String url) async {
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, webOnlyWindowName: '_blank');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +33,30 @@ class ProjectsSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Wrap(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: AppColors.cardBackground,
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(
+                    color: AppColors.accentGreen.withValues(alpha: 0.3),
+                  ),
+                ),
+                child: const Text(
+                  'ENGINEERING PROOF & CASE STUDIES',
+                  style: TextStyle(
+                    color: AppColors.accentGreen,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 11,
+                    letterSpacing: 0.8,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
           Text(
             'Featured Projects',
             style: Theme.of(context).textTheme.displayMedium,
@@ -50,7 +83,7 @@ class ProjectsSection extends StatelessWidget {
           else
             LayoutBuilder(
               builder: (context, constraints) {
-                final childAspectRatio = isTablet ? 0.76 : 0.82;
+                final childAspectRatio = isTablet ? 0.72 : 0.78;
 
                 return GridView.builder(
                   shrinkWrap: true,
@@ -88,9 +121,42 @@ class ProjectsSection extends StatelessWidget {
     final imageWidget = Container(
       color: AppColors.borderLight,
       child: project.imagePath != null
-          ? Image.asset(
-              project.imagePath!,
-              fit: BoxFit.cover,
+          ? Stack(
+              fit: StackFit.expand,
+              children: [
+                Image.asset(
+                  project.imagePath!,
+                  fit: BoxFit.cover,
+                ),
+                if (project.liveDemoRouteOrUrl != null)
+                  Positioned(
+                    top: 10,
+                    right: 10,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.7),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.touch_app_rounded, size: 12, color: AppColors.accentGreen),
+                          SizedBox(width: 4),
+                          Text(
+                            'INTERACTIVE',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 0.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
             )
           : Container(
               decoration: BoxDecoration(
@@ -156,6 +222,49 @@ class ProjectsSection extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           if (isMobile) descWidget else Expanded(child: descWidget),
+
+          // Production Proof Chips
+          if (project.productionMetrics.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: project.productionMetrics.take(2).map((metric) {
+                  return Container(
+                    margin: const EdgeInsets.only(right: 6),
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: AppColors.lightGreen,
+                      borderRadius: BorderRadius.circular(4),
+                      border: Border.all(
+                        color: AppColors.accentGreen.withValues(alpha: 0.3),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.verified_rounded,
+                          size: 11,
+                          color: AppColors.accentGreen,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          metric,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.accentGreen,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }).toList(),
+              ),
+            ),
+          ],
+
           const SizedBox(height: 12),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
@@ -183,29 +292,59 @@ class ProjectsSection extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
-          OutlinedButton(
-            onPressed: () {
-              if (isCdcare) {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const ReliableCheckoutCaseStudyPage(),
+
+          // High-Conversion Action Buttons
+          if (project.liveDemoRouteOrUrl != null)
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () {
+                      _navigateToCaseStudy(context, project);
+                    },
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(double.infinity, 42),
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                    ),
+                    child: const Text('View Case Study', style: TextStyle(fontSize: 12)),
                   ),
-                );
-              } else {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => CaseStudyPage(project: project),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: ElevatedButton.icon(
+                    onPressed: () {
+                      if (project.liveDemoRouteOrUrl == 'checkout-demo') {
+                        InteractiveDemoDialog.show(
+                          context,
+                          title: project.name,
+                          subtitle: 'Deterministic Failure Recovery Flow',
+                        );
+                      } else {
+                        _launchUrl(project.liveDemoRouteOrUrl!);
+                      }
+                    },
+                    icon: const Icon(Icons.touch_app_rounded, size: 14),
+                    label: const Text('Try Demo', style: TextStyle(fontSize: 12)),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.accentGreen,
+                      foregroundColor: Colors.white,
+                      minimumSize: const Size(double.infinity, 42),
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                    ),
                   ),
-                );
-              }
-            },
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size(double.infinity, 44),
+                ),
+              ],
+            )
+          else
+            OutlinedButton(
+              onPressed: () {
+                _navigateToCaseStudy(context, project);
+              },
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(double.infinity, 44),
+              ),
+              child: const Text('View Case Study'),
             ),
-            child: const Text('View Case Study'),
-          ),
         ],
       ),
     );
@@ -241,5 +380,23 @@ class ProjectsSection extends StatelessWidget {
               ],
             ),
     );
+  }
+
+  void _navigateToCaseStudy(BuildContext context, Project project) {
+    if (project.id == 'cdcare-reliable-checkout') {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const ReliableCheckoutCaseStudyPage(),
+        ),
+      );
+    } else {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => CaseStudyPage(project: project),
+        ),
+      );
+    }
   }
 }

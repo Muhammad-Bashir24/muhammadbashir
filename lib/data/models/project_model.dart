@@ -15,6 +15,16 @@ class Project {
   final String? liveUrl;
   final String? imagePath;
 
+  // Conversion & Proof Extensions
+  final String? demoVideoUrl;
+  final String? liveDemoRouteOrUrl;
+  final List<String> productionMetrics;
+  final String? engineeringDecision;
+  final String? hardestEdgeCaseSolved;
+  final String? measurableResult;
+  final String? architectureDiagramPath;
+  final String? codeProofUrl;
+
   const Project({
     required this.id,
     required this.name,
@@ -31,5 +41,13 @@ class Project {
     this.githubUrl,
     this.liveUrl,
     this.imagePath,
+    this.demoVideoUrl,
+    this.liveDemoRouteOrUrl,
+    this.productionMetrics = const [],
+    this.engineeringDecision,
+    this.hardestEdgeCaseSolved,
+    this.measurableResult,
+    this.architectureDiagramPath,
+    this.codeProofUrl,
   });
 }

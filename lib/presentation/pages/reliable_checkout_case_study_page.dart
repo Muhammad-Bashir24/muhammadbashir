@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/responsive/responsive_layout.dart';
 import '../../core/theme/app_colors.dart';
 import '../widgets/footer.dart';
+import '../widgets/interactive_demo_dialog.dart';
 
 class ReliableCheckoutCaseStudyPage extends StatelessWidget {
   const ReliableCheckoutCaseStudyPage({super.key});
@@ -94,6 +95,16 @@ class ReliableCheckoutCaseStudyPage extends StatelessWidget {
                       _badge(
                         '29 AUTOMATED TESTS',
                         AppColors.accentGreen,
+                        AppColors.cardBackground,
+                      ),
+                      _badge(
+                        '100% FORM RETENTION',
+                        AppColors.accentGreen,
+                        AppColors.cardBackground,
+                      ),
+                      _badge(
+                        '0S INDETERMINATE LOADING',
+                        AppColors.primaryText,
                         AppColors.cardBackground,
                       ),
                     ],
@@ -237,7 +248,11 @@ class ReliableCheckoutCaseStudyPage extends StatelessWidget {
                       );
                     },
                   ),
-                  const SizedBox(height: 48),
+                  const SizedBox(height: 32),
+
+                  // Executive Business & Architecture Summary (2x2 Grid)
+                  _executiveSummaryGrid(context, isMobile),
+                  const SizedBox(height: 32),
 
                   // 2. Problem Observed
                   _sectionHeader(context, '2. Problem Observed'),
@@ -353,6 +368,52 @@ class ReliableCheckoutCaseStudyPage extends StatelessWidget {
                             'MockCheckoutRepository with configurable latency injection, fault triggers, and simulated response payloads.'),
                       ],
                     ),
+                  ),
+                  const SizedBox(height: 24),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          InteractiveDemoDialog.show(
+                            context,
+                            title: 'Reliable Mobile Checkout Prototype',
+                            subtitle:
+                                'Test fault injection, timeouts, and state retention live.',
+                          );
+                        },
+                        icon: const Icon(Icons.play_circle_outline, size: 16),
+                        label: const Text('Try Interactive Prototype'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.accentGreen,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 18,
+                            vertical: 14,
+                          ),
+                        ),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: () => _launchUrl(_githubRepoUrl),
+                        icon: const FaIcon(
+                          FontAwesomeIcons.codeBranch,
+                          size: 14,
+                        ),
+                        label: const Text('View Architecture & Source Code'),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppColors.accentGreen,
+                          side: const BorderSide(
+                            color: AppColors.accentGreen,
+                            width: 1.5,
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 18,
+                            vertical: 14,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 32),
                   _sectionHeader(context, 'Technologies Used'),
@@ -527,7 +588,30 @@ class ReliableCheckoutCaseStudyPage extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 16),
+                  Center(
+                    child: ElevatedButton.icon(
+                      onPressed: () {
+                        InteractiveDemoDialog.show(
+                          context,
+                          title: 'Reliable Mobile Checkout Prototype',
+                          subtitle:
+                              'Simulate timeouts, network drops, and test one-tap recovery live.',
+                        );
+                      },
+                      icon: const Icon(Icons.play_circle_outline, size: 18),
+                      label: const Text('Try Live Interactive Demo in Browser'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.accentGreen,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 24,
+                          vertical: 16,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 32),
 
                   // Screenshots Grid (3 columns on desktop, 1 on mobile)
                   LayoutBuilder(
@@ -1132,6 +1216,211 @@ class ReliableCheckoutCaseStudyPage extends StatelessWidget {
           fontSize: 10,
           fontWeight: FontWeight.w600,
         ),
+      ),
+    );
+  }
+
+  Widget _executiveSummaryGrid(BuildContext context, bool isMobile) {
+    final textTheme = Theme.of(context).textTheme;
+    const problemText =
+        'Address submission appeared to hang indefinitely during checkout with zero user feedback or timeout, risking duplicate orders and total customer checkout abandonment.';
+    const decisionText =
+        'Riverpod StateNotifier with immutable checkout state machine separating transient network events from form controller memory.';
+    const edgeCaseText =
+        'Preventing indeterminate infinite spinner on mobile network dropouts with strict 10s timeout triggers and guaranteed non-destructive form recovery.';
+    const resultText =
+        '100% elimination of infinite loader dead-ends; 29 passing automated unit, widget, and integration tests with zero regressions.';
+
+    final cards = [
+      _executiveCard(
+        context,
+        badgeText: 'THE PROBLEM',
+        badgeColor: const Color(0xFFDC2626),
+        badgeBg: const Color(0xFFFEF2F2),
+        icon: Icons.report_problem_outlined,
+        title: 'User & Business Bottleneck',
+        description: problemText,
+      ),
+      _executiveCard(
+        context,
+        badgeText: 'ENGINEERING DECISION',
+        badgeColor: const Color(0xFF0D9488),
+        badgeBg: const Color(0xFFF0FDFA),
+        icon: Icons.alt_route_rounded,
+        title: 'Stack & Architecture Choice',
+        description: decisionText,
+      ),
+      _executiveCard(
+        context,
+        badgeText: 'HARDEST EDGE CASE SOLVED',
+        badgeColor: const Color(0xFF4F46E5),
+        badgeBg: const Color(0xFFEEF2FF),
+        icon: Icons.bolt_rounded,
+        title: 'Complex Technical Challenge',
+        description: edgeCaseText,
+      ),
+      _executiveCard(
+        context,
+        badgeText: 'MEASURABLE RESULT',
+        badgeColor: AppColors.accentGreen,
+        badgeBg: AppColors.lightGreen,
+        icon: Icons.trending_up_rounded,
+        title: 'Performance & Business Impact',
+        description: resultText,
+      ),
+    ];
+
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.cardBackground,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.borderLight, width: 1.5),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.03),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: AppColors.lightGreen,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Icon(
+                  Icons.business_center_outlined,
+                  size: 20,
+                  color: AppColors.accentGreen,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Executive & Technical Architecture Summary',
+                      style: textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primaryText,
+                      ),
+                    ),
+                    Text(
+                      'Key decisions, edge-case solutions, and production outcomes at a glance',
+                      style: textTheme.bodySmall?.copyWith(
+                        color: AppColors.secondaryText,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          const Divider(height: 1, color: AppColors.borderLight),
+          const SizedBox(height: 20),
+          if (isMobile)
+            Column(
+              children: [
+                for (int i = 0; i < cards.length; i++) ...[
+                  if (i > 0) const SizedBox(height: 16),
+                  cards[i],
+                ],
+              ],
+            )
+          else ...[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: cards[0]),
+                const SizedBox(width: 16),
+                Expanded(child: cards[1]),
+              ],
+            ),
+            const SizedBox(height: 16),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: cards[2]),
+                const SizedBox(width: 16),
+                Expanded(child: cards[3]),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _executiveCard(
+    BuildContext context, {
+    required String badgeText,
+    required Color badgeColor,
+    required Color badgeBg,
+    required IconData icon,
+    required String title,
+    required String description,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: AppColors.primaryBackground.withValues(alpha: 0.6),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.borderLight),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: badgeBg,
+                  borderRadius: BorderRadius.circular(4),
+                  border: Border.all(color: badgeColor.withValues(alpha: 0.3)),
+                ),
+                child: Text(
+                  badgeText,
+                  style: TextStyle(
+                    color: badgeColor,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 10,
+                    letterSpacing: 0.8,
+                  ),
+                ),
+              ),
+              const Spacer(),
+              Icon(icon, size: 18, color: badgeColor),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            title,
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 14,
+              color: AppColors.primaryText,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            description,
+            style: const TextStyle(
+              color: AppColors.secondaryText,
+              fontSize: 13,
+              height: 1.5,
+            ),
+          ),
+        ],
       ),
     );
   }
