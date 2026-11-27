@@ -11,7 +11,8 @@ class PortfolioConfig {
   static const String availabilityBadge =
       'Available Immediately — Full-Time & Contract';
 
-  static const String bookingUrl = 'https://cal.com/muhammad-bashir';
+  static const String bookingUrl =
+      'https://cal.com/muhammad-bashir-olatundun-r91okm/15min';
 
   static const String aboutMe =
       "I specialize in building production-ready mobile applications, integrating backend services, and solving real-world product problems. My focus is on Clean Architecture, scalable systems, and delivering a great user experience.";
