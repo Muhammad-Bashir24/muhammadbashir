@@ -71,11 +71,11 @@ class _HomePageState extends State<HomePage> {
                     key: _keys['Projects'],
                     child: const ProjectsSection(),
                   ),
-                  const EngineeringPhilosophySection(),
-                  Container(
-                    key: _keys['Audits'],
-                    child: const TeardownsSection(),
-                  ),
+                  // const EngineeringPhilosophySection(),
+                  // Container(
+                  //   key: _keys['Audits'],
+                  //   child: const TeardownsSection(),
+                  // ),
                   Container(
                     key: _keys['Services'],
                     child: const ServicesSection(),
@@ -83,8 +83,9 @@ class _HomePageState extends State<HomePage> {
                   Container(key: _keys['GitHub'], child: const GithubSection()),
                   Container(
                     key: _keys['Onboarding'],
-                    child:
-                        OnboardingBlueprintSection(onNavTap: _scrollToSection),
+                    child: OnboardingBlueprintSection(
+                      onNavTap: _scrollToSection,
+                    ),
                   ),
                   Container(
                     key: _keys['Contact'],
@@ -100,4 +101,3 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
-
