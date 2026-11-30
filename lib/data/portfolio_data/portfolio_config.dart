@@ -88,6 +88,8 @@ class PortfolioConfig {
   };
 
   static const List<String> services = [
+    'UI/UX Design',
+    'AI-Assisted Development',
     'Flutter App Development',
     'Mobile Application Development',
     'API Integration',
@@ -392,13 +394,14 @@ class PortfolioConfig {
         'Built authentication and personalization flows that retrieve user preferences and use them to configure the dashboard experience.',
       ],
       githubUrl: null,
-      liveUrl: null,
+      liveUrl: "https://claritaskai.afribase.dev/",
       imagePath: 'assets/images/claritaskai.png',
       productionMetrics: [
         'Gemini AI Streaming',
         'Clean Architecture',
         'Dynamic Personalization',
       ],
+      liveDemoRouteOrUrl: 'https://claritaskai.afribase.dev/',
       engineeringDecision:
           'Clean Architecture with Cubit/BLoC separating presentation, domain use cases, and Gemini AI streaming pipelines.',
       hardestEdgeCaseSolved:
