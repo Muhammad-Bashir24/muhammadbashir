@@ -6,8 +6,6 @@ import '../sections/about_section.dart';
 import '../sections/skills_section.dart';
 import '../sections/experience_section.dart';
 import '../sections/projects_section.dart';
-import '../sections/engineering_philosophy_section.dart';
-import '../sections/teardowns_section.dart';
 import '../sections/services_section.dart';
 import '../sections/github_section.dart';
 import '../sections/onboarding_blueprint_section.dart';
